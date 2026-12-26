@@ -1,0 +1,122 @@
+[
+    {
+        "question": "What are the programming languages?",
+        "answer": "Java, JavaScript, Python",
+        "contexts": [
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "ARUN KUMAR\nFull Stack Developer\nEmail: arun.kumar@example.com | Phone: +91 98765 01234 | Location: Chennai, India | GitHub:\ngithub.com/arun-kumar\nSUMMARY\nMotivated Full Stack Developer with experience building web applications using JavaScript, React.js, Node.js,\nExpress.js, and MongoDB. Strong understanding of REST APIs, authentication, database management, and\nresponsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python",
+            "• Python Programming\n• Full Stack Web Development\n• Machine Learning Fundamentals\nSOFT SKILLS\nProblem Solving, Teamwork, Communication, Quick Learning"
+        ],
+        "ground_truth": "Java, JavaScript, and Python."
+    },
+    {
+        "question": "Which frontend technologies are used?",
+        "answer": "HTML, CSS, JavaScript, React.js, Vite",
+        "contexts": [
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "• Developed REST APIs using Node.js and Express.js.\n• Used MongoDB for storing students, companies, jobs, and applications.\n• Implemented JWT-based authentication and role-based authorization.\n• Added job application tracking and interview scheduling features.\n2. Resume Analyzer\n• Built an AI-powered resume analysis application.\n• Developed the backend using Python and FastAPI.\n• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.",
+            "ARUN KUMAR\nFull Stack Developer\nEmail: arun.kumar@example.com | Phone: +91 98765 01234 | Location: Chennai, India | GitHub:\ngithub.com/arun-kumar\nSUMMARY\nMotivated Full Stack Developer with experience building web applications using JavaScript, React.js, Node.js,\nExpress.js, and MongoDB. Strong understanding of REST APIs, authentication, database management, and\nresponsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python"
+        ],
+        "ground_truth": "HTML, CSS, JavaScript, React.js, and Vite."
+    },
+    {
+        "question": "Which databases are mentioned?",
+        "answer": "MongoDB, MySQL",
+        "contexts": [
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "• Developed REST APIs using Node.js and Express.js.\n• Used MongoDB for storing students, companies, jobs, and applications.\n• Implemented JWT-based authentication and role-based authorization.\n• Added job application tracking and interview scheduling features.\n2. Resume Analyzer\n• Built an AI-powered resume analysis application.\n• Developed the backend using Python and FastAPI.\n• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.",
+            "ARUN KUMAR\nFull Stack Developer\nEmail: arun.kumar@example.com | Phone: +91 98765 01234 | Location: Chennai, India | GitHub:\ngithub.com/arun-kumar\nSUMMARY\nMotivated Full Stack Developer with experience building web applications using JavaScript, React.js, Node.js,\nExpress.js, and MongoDB. Strong understanding of REST APIs, authentication, database management, and\nresponsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python"
+        ],
+        "ground_truth": "MongoDB and MySQL."
+    },
+    {
+        "question": "Which backend technologies are used?",
+        "answer": "The backend technologies used include Node.js, Express.js, and FastAPI.",
+        "contexts": [
+            "• Developed REST APIs using Node.js and Express.js.\n• Used MongoDB for storing students, companies, jobs, and applications.\n• Implemented JWT-based authentication and role-based authorization.\n• Added job application tracking and interview scheduling features.\n2. Resume Analyzer\n• Built an AI-powered resume analysis application.\n• Developed the backend using Python and FastAPI.\n• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.",
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "ARUN KUMAR\nFull Stack Developer\nEmail: arun.kumar@example.com | Phone: +91 98765 01234 | Location: Chennai, India | GitHub:\ngithub.com/arun-kumar\nSUMMARY\nMotivated Full Stack Developer with experience building web applications using JavaScript, React.js, Node.js,\nExpress.js, and MongoDB. Strong understanding of REST APIs, authentication, database management, and\nresponsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python"
+        ],
+        "ground_truth": "Node.js, Express.js, and FastAPI."
+    },
+    {
+        "question": "Which backend frameworks are mentioned?",
+        "answer": "The backend frameworks mentioned in the provided context are Node.js and Express.js.",
+        "contexts": [
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "• Developed REST APIs using Node.js and Express.js.\n• Used MongoDB for storing students, companies, jobs, and applications.\n• Implemented JWT-based authentication and role-based authorization.\n• Added job application tracking and interview scheduling features.\n2. Resume Analyzer\n• Built an AI-powered resume analysis application.\n• Developed the backend using Python and FastAPI.\n• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.",
+            "• Python Programming\n• Full Stack Web Development\n• Machine Learning Fundamentals\nSOFT SKILLS\nProblem Solving, Teamwork, Communication, Quick Learning"
+        ],
+        "ground_truth": "Express.js and FastAPI."
+    },
+    {
+        "question": "What authentication mechanism is implemented?",
+        "answer": "JWT-based authentication is implemented.",
+        "contexts": [
+            "• Developed REST APIs using Node.js and Express.js.\n• Used MongoDB for storing students, companies, jobs, and applications.\n• Implemented JWT-based authentication and role-based authorization.\n• Added job application tracking and interview scheduling features.\n2. Resume Analyzer\n• Built an AI-powered resume analysis application.\n• Developed the backend using Python and FastAPI.\n• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.",
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "ARUN KUMAR\nFull Stack Developer\nEmail: arun.kumar@example.com | Phone: +91 98765 01234 | Location: Chennai, India | GitHub:\ngithub.com/arun-kumar\nSUMMARY\nMotivated Full Stack Developer with experience building web applications using JavaScript, React.js, Node.js,\nExpress.js, and MongoDB. Strong understanding of REST APIs, authentication, database management, and\nresponsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python"
+        ],
+        "ground_truth": "JWT-based authentication."
+    },
+    {
+        "question": "What authorization mechanism is implemented?",
+        "answer": "JWT-based authentication and role-based authorization are implemented.",
+        "contexts": [
+            "• Developed REST APIs using Node.js and Express.js.\n• Used MongoDB for storing students, companies, jobs, and applications.\n• Implemented JWT-based authentication and role-based authorization.\n• Added job application tracking and interview scheduling features.\n2. Resume Analyzer\n• Built an AI-powered resume analysis application.\n• Developed the backend using Python and FastAPI.\n• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.",
+            "• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.\n• Generated matching skills, missing skills, match score, and recommendations.\nEDUCATION\nBachelor of Technology - Information Technology\nXYZ Engineering College  |  2023 - 2027\nCERTIFICATIONS",
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js."
+        ],
+        "ground_truth": "Role-based authorization."
+    },
+    {
+        "question": "What type of APIs were developed?",
+        "answer": "REST APIs were developed using Node.js and Express.js.",
+        "contexts": [
+            "• Developed REST APIs using Node.js and Express.js.\n• Used MongoDB for storing students, companies, jobs, and applications.\n• Implemented JWT-based authentication and role-based authorization.\n• Added job application tracking and interview scheduling features.\n2. Resume Analyzer\n• Built an AI-powered resume analysis application.\n• Developed the backend using Python and FastAPI.\n• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.",
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "ARUN KUMAR\nFull Stack Developer\nEmail: arun.kumar@example.com | Phone: +91 98765 01234 | Location: Chennai, India | GitHub:\ngithub.com/arun-kumar\nSUMMARY\nMotivated Full Stack Developer with experience building web applications using JavaScript, React.js, Node.js,\nExpress.js, and MongoDB. Strong understanding of REST APIs, authentication, database management, and\nresponsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python"
+        ],
+        "ground_truth": "REST APIs."
+    },
+    {
+        "question": "What features are available in the job application system?",
+        "answer": "The job application system available features include job application tracking and interview scheduling. These features were implemented using REST APIs developed with Node.js and Express.js, as mentioned in the context.",
+        "contexts": [
+            "• Developed REST APIs using Node.js and Express.js.\n• Used MongoDB for storing students, companies, jobs, and applications.\n• Implemented JWT-based authentication and role-based authorization.\n• Added job application tracking and interview scheduling features.\n2. Resume Analyzer\n• Built an AI-powered resume analysis application.\n• Developed the backend using Python and FastAPI.\n• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.",
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.\n• Generated matching skills, missing skills, match score, and recommendations.\nEDUCATION\nBachelor of Technology - Information Technology\nXYZ Engineering College  |  2023 - 2027\nCERTIFICATIONS"
+        ],
+        "ground_truth": "Job application tracking and interview scheduling."
+    },
+    {
+        "question": "Which technologies are used in the Resume Analyzer project?",
+        "answer": "Python, FastAPI, Llama 3.2 3B, Ollama",
+        "contexts": [
+            "• Developed REST APIs using Node.js and Express.js.\n• Used MongoDB for storing students, companies, jobs, and applications.\n• Implemented JWT-based authentication and role-based authorization.\n• Added job application tracking and interview scheduling features.\n2. Resume Analyzer\n• Built an AI-powered resume analysis application.\n• Developed the backend using Python and FastAPI.\n• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.",
+            "• Integrated Llama 3.2 3B through Ollama.\n• Implemented resume and job description comparison.\n• Generated matching skills, missing skills, match score, and recommendations.\nEDUCATION\nBachelor of Technology - Information Technology\nXYZ Engineering College  |  2023 - 2027\nCERTIFICATIONS",
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js."
+        ],
+        "ground_truth": "Python, FastAPI, and Llama 3.2 3B."
+    },
+    {
+        "question": "What technical skills are mentioned?",
+        "answer": "The technical skills mentioned in the provided documents include:\n\n- Programming Languages: Java, JavaScript, Python\n- Frontend: HTML, CSS, JavaScript, React.js, Vite\n- Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n- Database: MongoDB, MySQL\n- Tools: Git, GitHub, Postman, VS Code\n\nThese skills are mentioned across Document 1 and Document 2. Document 3 focuses on soft skills and does not mention any technical skills.",
+        "contexts": [
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "ARUN KUMAR\nFull Stack Developer\nEmail: arun.kumar@example.com | Phone: +91 98765 01234 | Location: Chennai, India | GitHub:\ngithub.com/arun-kumar\nSUMMARY\nMotivated Full Stack Developer with experience building web applications using JavaScript, React.js, Node.js,\nExpress.js, and MongoDB. Strong understanding of REST APIs, authentication, database management, and\nresponsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python",
+            "• Python Programming\n• Full Stack Web Development\n• Machine Learning Fundamentals\nSOFT SKILLS\nProblem Solving, Teamwork, Communication, Quick Learning"
+        ],
+        "ground_truth": "Python programming, full-stack web development, and machine learning fundamentals."
+    },
+    {
+        "question": "What are the soft skills?",
+        "answer": "Problem Solving, Teamwork, Communication, Quick Learning",
+        "contexts": [
+            "• Python Programming\n• Full Stack Web Development\n• Machine Learning Fundamentals\nSOFT SKILLS\nProblem Solving, Teamwork, Communication, Quick Learning",
+            "responsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python\n• Frontend: HTML, CSS, JavaScript, React.js, Vite\n• Backend: Node.js, Express.js, FastAPI, REST API, JWT Authentication\n• Database: MongoDB, MySQL\n• Tools: Git, GitHub, Postman, VS Code\nPROJECTS\n1. Job Placement Portal\n• Developed a full-stack job placement platform using MERN stack.\n• Built React.js frontend with responsive dashboards.\n• Developed REST APIs using Node.js and Express.js.",
+            "ARUN KUMAR\nFull Stack Developer\nEmail: arun.kumar@example.com | Phone: +91 98765 01234 | Location: Chennai, India | GitHub:\ngithub.com/arun-kumar\nSUMMARY\nMotivated Full Stack Developer with experience building web applications using JavaScript, React.js, Node.js,\nExpress.js, and MongoDB. Strong understanding of REST APIs, authentication, database management, and\nresponsive web development.\nTECHNICAL SKILLS\n• Programming Languages: Java, JavaScript, Python"
+        ],
+        "ground_truth": "Problem solving, teamwork, communication, and quick learning."
+    }
+]

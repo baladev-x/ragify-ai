@@ -1,0 +1,13 @@
+question,context_precision,context_recall,faithfulness,answer_relevancy
+What are the programming languages?,0.99999999995,1.0,1.0,0.8791635676618125
+Which frontend technologies are used?,0.9999999999,1.0,1.0,0.6645200318719394
+Which databases are mentioned?,0.9999999999,1.0,0.5,0.6889014895190576
+Which backend technologies are used?,0.99999999995,1.0,0.3333333333333333,0.9635458253239074
+Which backend frameworks are mentioned?,0.99999999995,1.0,0.6666666666666666,0.9414276407546995
+What authentication mechanism is implemented?,0.9999999999,1.0,0.5,0.7292365337246022
+What authorization mechanism is implemented?,0.9999999999,1.0,1.0,0.6754344786177121
+What type of APIs were developed?,0.9999999999666667,1.0,0.5,0.8306274555670901
+What features are available in the job application system?,0.9999999999,1.0,1.0,0.9454417171787338
+Which technologies are used in the Resume Analyzer project?,0.9999999999,1.0,0.5,0.551736069207622
+What technical skills are mentioned?,0.3333333333,1.0,0.8333333333333334,0.9231968796578869
+What are the soft skills?,0.9999999999,1.0,1.0,0.7123554476633607

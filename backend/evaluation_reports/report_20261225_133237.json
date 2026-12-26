@@ -1,0 +1,12 @@
+{
+    "timestamp": "20261225_133237",
+    "total_questions": 12,
+    "model": "qwen2.5:3b",
+    "embedding_model": "nomic-embed-text",
+    "overall_metrics": {
+        "context_precision": 0.9444,
+        "context_recall": 1.0,
+        "faithfulness": 0.7194,
+        "answer_relevancy": 0.7921
+    }
+}

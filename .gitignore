@@ -1,0 +1,71 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.ragas_env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# ==============================
+# RAGify AI - Data
+# ==============================
+backend/app/chroma_db/
+backend/app/uploads/
+backend/models/
+
+# Logs
+*.log
+logs/
+
+# ==============================
+# Frontend - Node.js
+# ==============================
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ==============================
+# Build and coverage
+# ==============================
+build/
+dist/
+coverage/
+htmlcov/
+
+# ==============================
+# IDE and Editor
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# OS files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/

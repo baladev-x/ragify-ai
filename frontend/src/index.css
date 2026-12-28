@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -16,6 +17,35 @@ body,
 
 body {
   font-family: Inter, system-ui, sans-serif;
+  background: #ffffff;
+  color: #111827;
+}
+
+/* Dark mode: Charcoal Black */
+.dark body {
+  background: #0b0b0f;
+  color: #ffffff;
+}
+
+/* Theme colors */
+:root {
+  --app-bg: #ffffff;
+  --sidebar-bg: #f9fafb;
+  --card-bg: #ffffff;
+  --border-color: #e5e7eb;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --app-bg: #0b0b0f;
+  --sidebar-bg: #101014;
+  --card-bg: #17171c;
+  --border-color: #2a2a32;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
 }
 
 button,
@@ -31,4 +61,23 @@ button {
 ::selection {
   background: #6366f1;
   color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #52525b;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #71717a;
 }

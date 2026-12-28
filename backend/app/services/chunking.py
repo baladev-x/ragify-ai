@@ -12,4 +12,16 @@ def split_documents(documents):
 
     chunks = text_splitter.split_documents(documents)
 
+    # Assign sequential index to chunks on each page
+    page_chunk_counts = {}
+
+    for chunk in chunks:
+        page = chunk.metadata.get("page", 0)
+
+        chunk_index = page_chunk_counts.get(page, 0)
+
+        chunk.metadata["chunk_index"] = chunk_index
+
+        page_chunk_counts[page] = chunk_index + 1
+
     return chunks

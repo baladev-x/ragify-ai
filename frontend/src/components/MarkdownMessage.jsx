@@ -1,5 +1,10 @@
 
-import { Children, isValidElement } from "react";
+import {
+  Children,
+  isValidElement,
+  useState,
+} from "react";
+
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -25,7 +30,7 @@ function extractText(node) {
 
 // Copy code button
 function CopyButton({ code }) {
-  const [copied, setCopied] = React.useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
     try {
@@ -41,7 +46,7 @@ function CopyButton({ code }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="rounded-md border border-white/10 px-3 py-1 text-xs text-slate-300 hover:bg-white/10"
+      className="rounded-md border border-[#424242] bg-[#2F2F2F] px-3 py-1 text-xs text-[#B4B4B4] transition hover:bg-[#383838] hover:text-white"
     >
       {copied ? "Copied!" : "Copy"}
     </button>
@@ -50,36 +55,50 @@ function CopyButton({ code }) {
 
 function MarkdownMessage({ content }) {
   return (
-    <div className="markdown-content min-w-0 text-sm leading-7 text-slate-800 dark:text-slate-200">
+    <div className="markdown-content min-w-0 text-sm leading-7 text-slate-800 dark:text-[#E5E5E5]">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHighlight]}
         components={{
           h1: ({ children }) => (
-            <h1 className="mb-4 mt-6 text-2xl font-bold">{children}</h1>
+            <h1 className="mb-4 mt-6 text-2xl font-bold">
+              {children}
+            </h1>
           ),
 
           h2: ({ children }) => (
-            <h2 className="mb-3 mt-5 text-xl font-bold">{children}</h2>
+            <h2 className="mb-3 mt-5 text-xl font-bold">
+              {children}
+            </h2>
           ),
 
           h3: ({ children }) => (
-            <h3 className="mb-2 mt-4 text-lg font-semibold">{children}</h3>
+            <h3 className="mb-2 mt-4 text-lg font-semibold">
+              {children}
+            </h3>
           ),
 
           p: ({ children }) => (
-            <p className="mb-4 whitespace-pre-wrap">{children}</p>
+            <p className="mb-4 whitespace-pre-wrap">
+              {children}
+            </p>
           ),
 
           ul: ({ children }) => (
-            <ul className="mb-4 ml-6 list-disc space-y-1">{children}</ul>
+            <ul className="mb-4 ml-6 list-disc space-y-1">
+              {children}
+            </ul>
           ),
 
           ol: ({ children }) => (
-            <ol className="mb-4 ml-6 list-decimal space-y-1">{children}</ol>
+            <ol className="mb-4 ml-6 list-decimal space-y-1">
+              {children}
+            </ol>
           ),
 
-          li: ({ children }) => <li className="pl-1">{children}</li>,
+          li: ({ children }) => (
+            <li className="pl-1">{children}</li>
+          ),
 
           strong: ({ children }) => (
             <strong className="font-bold text-slate-950 dark:text-white">
@@ -88,7 +107,7 @@ function MarkdownMessage({ content }) {
           ),
 
           blockquote: ({ children }) => (
-            <blockquote className="my-4 border-l-4 border-indigo-500 bg-slate-100 py-2 pl-4 dark:bg-white/5">
+            <blockquote className="my-4 border-l-4 border-indigo-500 bg-slate-100 py-2 pl-4 dark:bg-[#2F2F2F]">
               {children}
             </blockquote>
           ),
@@ -105,7 +124,7 @@ function MarkdownMessage({ content }) {
           ),
 
           table: ({ children }) => (
-            <div className="my-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-white/10">
+            <div className="my-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-[#424242]">
               <table className="w-full border-collapse text-left text-sm">
                 {children}
               </table>
@@ -113,13 +132,13 @@ function MarkdownMessage({ content }) {
           ),
 
           th: ({ children }) => (
-            <th className="border-b border-slate-200 bg-slate-100 px-4 py-3 font-semibold dark:border-white/10 dark:bg-white/5">
+            <th className="border-b border-slate-200 bg-slate-100 px-4 py-3 font-semibold dark:border-[#424242] dark:bg-[#2F2F2F]">
               {children}
             </th>
           ),
 
           td: ({ children }) => (
-            <td className="border-b border-slate-200 px-4 py-3 dark:border-white/10">
+            <td className="border-b border-slate-200 px-4 py-3 dark:border-[#424242]">
               {children}
             </td>
           ),
@@ -132,7 +151,7 @@ function MarkdownMessage({ content }) {
                 className={
                   isBlock
                     ? `${className} font-mono`
-                    : "rounded bg-slate-200 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/10"
+                    : "rounded bg-slate-200 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-[#2F2F2F]"
                 }
                 {...props}
               >
@@ -155,11 +174,12 @@ function MarkdownMessage({ content }) {
               languageClass.match(/language-([\w-]+)/)?.[1] || "code";
 
             return (
-              <div className="my-5 overflow-hidden rounded-xl border border-slate-700 bg-[#0d1117]">
-                <div className="flex items-center justify-between border-b border-white/10 bg-[#161b22] px-4 py-2">
-                  <span className="text-xs font-medium text-slate-400">
+              <div className="my-5 overflow-hidden rounded-xl border border-slate-700 dark:border-[#424242] bg-[#0d1117]">
+                <div className="flex items-center justify-between border-b border-[#424242] bg-[#2F2F2F] px-4 py-2">
+                  <span className="text-xs font-medium text-[#B4B4B4]">
                     {language}
                   </span>
+
                   <CopyButton code={code} />
                 </div>
 
@@ -171,7 +191,7 @@ function MarkdownMessage({ content }) {
           },
 
           hr: () => (
-            <hr className="my-6 border-slate-200 dark:border-white/10" />
+            <hr className="my-6 border-slate-200 dark:border-[#424242]" />
           ),
         }}
       >

@@ -3,7 +3,9 @@ import json
 import csv
 
 from pathlib import Path
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+
+from app.core.dependencies import get_current_user
 
 
 router = APIRouter(
@@ -20,7 +22,9 @@ REPORT_DIR = BASE_DIR / "evaluation_reports"
 
 # 1. Overall evaluation summary
 @router.get("/summary")
-def get_evaluation_summary():
+def get_evaluation_summary(
+    current_user: dict = Depends(get_current_user)
+):
 
     report_files = sorted(
         REPORT_DIR.glob("report_*.json")
@@ -49,7 +53,9 @@ def get_evaluation_summary():
 
 # 2. Evaluation history
 @router.get("/history")
-def get_evaluation_history():
+def get_evaluation_history(
+    current_user: dict = Depends(get_current_user)
+):
 
     history_path = REPORT_DIR / "evaluation_history.csv"
 
@@ -77,7 +83,9 @@ def get_evaluation_history():
 
 # 3. Question-wise evaluation results
 @router.get("/questions")
-def get_question_evaluation():
+def get_question_evaluation(
+    current_user: dict = Depends(get_current_user)
+):
 
     csv_files = list(
         REPORT_DIR.glob("question_results_*.csv")

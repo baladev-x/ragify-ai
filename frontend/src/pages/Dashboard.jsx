@@ -43,7 +43,7 @@ function Dashboard() {
     } catch (err) {
       setError(
         err.response?.data?.detail ||
-        "Unable to load evaluation data. Check the backend."
+          "Unable to load evaluation data. Check the backend."
       );
     } finally {
       setLoading(false);
@@ -94,52 +94,69 @@ function Dashboard() {
 
   return (
     <div className="space-y-8">
+      {/* Dashboard Header */}
       <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="text-xs font-semibold tracking-widest text-indigo-400">
             OVERVIEW
           </p>
-          <h1 className="mt-2 text-3xl font-bold text-white">
+
+          <h1 className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
             Welcome to RAGify AI
           </h1>
-          <p className="mt-2 text-sm text-slate-400">
+
+          <p className="mt-2 text-sm text-gray-500 dark:text-[#B4B4B4]">
             Monitor your RAG pipeline and evaluation performance.
           </p>
         </div>
 
         <button
           onClick={fetchData}
-          className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-medium hover:bg-indigo-500"
+          disabled={loading}
+          className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-5 py-3 text-sm font-medium text-gray-800 transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#424242] dark:bg-[#2F2F2F] dark:text-white dark:hover:bg-[#383838]"
         >
-          <RefreshCw size={16} />
+          <RefreshCw
+            size={16}
+            className={loading ? "animate-spin" : ""}
+          />
           Refresh Metrics
         </button>
       </section>
 
+      {/* Loading */}
       {loading && (
-        <p className="text-sm text-slate-400">Loading metrics...</p>
+        <p className="text-sm text-gray-500 dark:text-[#B4B4B4]">
+          Loading metrics...
+        </p>
       )}
 
+      {/* Error */}
       {error && (
-        <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-300">
+        <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-500 dark:text-red-300">
           {error}
         </div>
       )}
 
+      {/* Dashboard Content */}
       {!loading && metrics && (
         <>
+          {/* Metric Cards */}
           <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {cards.map((card) => (
               <MetricCard key={card.title} {...card} />
             ))}
           </section>
 
+          {/* Charts and Evaluation Overview */}
           <section className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-[#111a2c] p-6 xl:col-span-2">
-              <h2 className="font-semibold text-white">
+
+            {/* Evaluation Performance Chart */}
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-[#424242] dark:bg-[#2F2F2F] xl:col-span-2">
+              <h2 className="font-semibold text-gray-900 dark:text-white">
                 Evaluation Performance
               </h2>
-              <p className="mt-1 text-xs text-slate-500">
+
+              <p className="mt-1 text-xs text-gray-500 dark:text-[#B4B4B4]">
                 Latest RAGAS metric scores
               </p>
 
@@ -147,27 +164,32 @@ function Dashboard() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData}>
                     <CartesianGrid
-                      stroke="#263449"
+                      stroke="#424242"
                       strokeDasharray="3 3"
                     />
+
                     <XAxis
                       dataKey="metric"
-                      stroke="#94a3b8"
+                      stroke="#A3A3A3"
                       tick={{ fontSize: 11 }}
                     />
+
                     <YAxis
                       domain={[0, 100]}
-                      stroke="#94a3b8"
+                      stroke="#A3A3A3"
                       tick={{ fontSize: 11 }}
                     />
+
                     <Tooltip
                       contentStyle={{
-                        background: "#111827",
-                        border: "1px solid #334155",
+                        background: "#2F2F2F",
+                        border: "1px solid #424242",
                         borderRadius: 12,
+                        color: "#FFFFFF",
                       }}
                       formatter={(value) => [`${value}%`, "Score"]}
                     />
+
                     <Bar
                       dataKey="score"
                       fill="#818cf8"
@@ -178,32 +200,42 @@ function Dashboard() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-indigo-400/20 bg-gradient-to-br from-indigo-600/20 to-violet-600/5 p-6">
-              <FileText size={28} className="text-indigo-300" />
+            {/* Evaluation Overview */}
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-[#424242] dark:bg-[#2F2F2F]">
+              <FileText
+                size={28}
+                className="text-indigo-500 dark:text-indigo-300"
+              />
 
-              <h2 className="mt-5 text-lg font-semibold">
+              <h2 className="mt-5 text-lg font-semibold text-gray-900 dark:text-white">
                 Evaluation Overview
               </h2>
 
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-gray-500 dark:text-[#B4B4B4]">
                 Latest RAGAS evaluation report.
               </p>
 
               <div className="mt-8">
-                <p className="text-xs text-slate-500">Total Questions</p>
-                <h3 className="mt-2 text-3xl font-bold">
+                <p className="text-xs text-gray-500 dark:text-[#8E8E8E]">
+                  Total Questions
+                </p>
+
+                <h3 className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
                   {totalQuestions}
                 </h3>
               </div>
 
               <div className="mt-6">
-                <p className="text-xs text-slate-500">LLM Model</p>
-                <h3 className="mt-2 text-lg font-semibold text-indigo-300">
+                <p className="text-xs text-gray-500 dark:text-[#8E8E8E]">
+                  LLM Model
+                </p>
+
+                <h3 className="mt-2 text-lg font-semibold text-indigo-600 dark:text-indigo-300">
                   {model}
                 </h3>
               </div>
 
-              <div className="mt-8 flex items-center gap-2 text-xs text-emerald-400">
+              <div className="mt-8 flex items-center gap-2 text-xs text-emerald-500 dark:text-emerald-400">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
                 Evaluation data loaded
               </div>

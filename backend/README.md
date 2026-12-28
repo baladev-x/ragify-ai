@@ -12,3 +12,8 @@ python -m venv .venv
 The frontend uses `http://127.0.0.1:8001` by default. Set `VITE_API_BASE_URL` in the frontend environment to use a different backend URL.
 
 Set `GEMINI_API_KEY` in `backend\.env` before starting the backend.
+
+Detailed chunk, context, and prompt diagnostics are disabled by default. To
+enable them for local development, set `APP_ENV=development` and
+`RAG_DEBUG_CONTENT=true`, then run Uvicorn with `--log-level debug`. These
+diagnostics are not enabled when `APP_ENV` is `production`.

@@ -6,33 +6,89 @@ import {
   useState,
 } from "react";
 
+import { useAuth } from "./AuthContext";
+
 const ChatContext = createContext(null);
 
-const STORAGE_KEY = "ragify_conversations";
+// Get conversations belonging to a specific user
+function loadConversations(userId) {
+  if (!userId) return [];
 
-function loadConversations() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : [];
-  } catch {
+    const saved = localStorage.getItem(
+      `ragify_conversations_${userId}`
+    );
+
+    if (!saved) return [];
+
+    const parsed = JSON.parse(saved);
+
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error("Failed to load conversations:", error);
     return [];
   }
 }
 
 export function ChatProvider({ children }) {
-  const [conversations, setConversations] = useState(loadConversations);
+  const { user } = useAuth();
+
+  const userId = user?.id || null;
+
+  const [chatData, setChatData] = useState({
+    ownerId: null,
+    conversations: [],
+  });
+
   const [activeChatId, setActiveChatId] = useState(null);
 
-  // Persist conversations
+  // Load conversations whenever authenticated user changes
   useEffect(() => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(conversations)
-    );
-  }, [conversations]);
+    setActiveChatId(null);
+
+    if (!userId) {
+      setChatData({
+        ownerId: null,
+        conversations: [],
+      });
+
+      return;
+    }
+
+    setChatData({
+      ownerId: userId,
+      conversations: loadConversations(userId),
+    });
+  }, [userId]);
+
+  // Save conversations only for their owner
+  useEffect(() => {
+    if (!userId || chatData.ownerId !== userId) {
+      return;
+    }
+
+    try {
+      localStorage.setItem(
+        `ragify_conversations_${userId}`,
+        JSON.stringify(chatData.conversations)
+      );
+    } catch (error) {
+      console.error("Failed to save conversations:", error);
+    }
+  }, [userId, chatData]);
+
+  // Prevent displaying previous user's conversations
+  const conversations =
+    chatData.ownerId === userId
+      ? chatData.conversations
+      : [];
 
   // Create new chat
   const createChat = () => {
+    if (!userId || chatData.ownerId !== userId) {
+      return null;
+    }
+
     const newChat = {
       id: crypto.randomUUID(),
       title: "New Chat",
@@ -42,10 +98,19 @@ export function ChatProvider({ children }) {
       updatedAt: new Date().toISOString(),
     };
 
-    setConversations((previous) => [
-      newChat,
-      ...previous,
-    ]);
+    setChatData((previous) => {
+      if (previous.ownerId !== userId) {
+        return previous;
+      }
+
+      return {
+        ...previous,
+        conversations: [
+          newChat,
+          ...previous.conversations,
+        ],
+      };
+    });
 
     setActiveChatId(newChat.id);
 
@@ -54,101 +119,151 @@ export function ChatProvider({ children }) {
 
   // Select chat
   const selectChat = (chatId) => {
+    if (!conversations.some((chat) => chat.id === chatId)) {
+      return;
+    }
+
     setActiveChatId(chatId);
   };
 
   // Add message
   const addMessageToChat = (chatId, message) => {
-    if (!chatId) return;
+    if (!chatId || !userId) return;
 
-    setConversations((previous) =>
-      previous.map((chat) => {
-        if (chat.id !== chatId) return chat;
+    setChatData((previous) => {
+      if (previous.ownerId !== userId) {
+        return previous;
+      }
 
-        const messages = [...chat.messages, message];
+      return {
+        ...previous,
+        conversations: previous.conversations.map((chat) => {
+          if (chat.id !== chatId) return chat;
 
-        const firstUserMessage = messages.find(
-          (item) => item.role === "user"
-        );
+          const messages = [
+            ...chat.messages,
+            message,
+          ];
 
-        return {
-          ...chat,
-          messages,
-          title:
-            chat.title === "New Chat" && firstUserMessage
-              ? firstUserMessage.content.slice(0, 40)
-              : chat.title,
-          updatedAt: new Date().toISOString(),
-        };
-      })
-    );
+          const firstUserMessage = messages.find(
+            (item) => item.role === "user"
+          );
+
+          return {
+            ...chat,
+            messages,
+            title:
+              chat.title === "New Chat" && firstUserMessage
+                ? firstUserMessage.content.slice(0, 40)
+                : chat.title,
+            updatedAt: new Date().toISOString(),
+          };
+        }),
+      };
+    });
   };
 
-  // Update an existing message (used for regenerate and feedback)
-  const updateMessageInChat = (chatId, messageIndex, updatedMessage) => {
-    if (!chatId) return;
+  // Update message (regenerate / feedback)
+  const updateMessageInChat = (
+    chatId,
+    messageIndex,
+    updatedMessage
+  ) => {
+    if (!chatId || !userId) return;
 
-    setConversations((previous) =>
-      previous.map((chat) => {
-        if (chat.id !== chatId) return chat;
+    setChatData((previous) => {
+      if (previous.ownerId !== userId) {
+        return previous;
+      }
 
-        const messages = [...chat.messages];
+      return {
+        ...previous,
+        conversations: previous.conversations.map((chat) => {
+          if (chat.id !== chatId) return chat;
 
-        if (
-          messageIndex < 0 ||
-          messageIndex >= messages.length
-        ) {
-          return chat;
-        }
+          const messages = [...chat.messages];
 
-        messages[messageIndex] = {
-          ...messages[messageIndex],
-          ...updatedMessage,
-        };
+          if (
+            messageIndex < 0 ||
+            messageIndex >= messages.length
+          ) {
+            return chat;
+          }
 
-        return {
-          ...chat,
-          messages,
-          updatedAt: new Date().toISOString(),
-        };
-      })
-    );
+          messages[messageIndex] = {
+            ...messages[messageIndex],
+            ...updatedMessage,
+          };
+
+          return {
+            ...chat,
+            messages,
+            updatedAt: new Date().toISOString(),
+          };
+        }),
+      };
+    });
   };
 
   // Pin / Unpin chat
   const togglePin = (chatId) => {
-    setConversations((previous) =>
-      previous.map((chat) =>
-        chat.id === chatId
-          ? {
-              ...chat,
-              isPinned: !chat.isPinned,
-            }
-          : chat
-      )
-    );
+    if (!userId) return;
+
+    setChatData((previous) => {
+      if (previous.ownerId !== userId) return previous;
+
+      return {
+        ...previous,
+        conversations: previous.conversations.map((chat) =>
+          chat.id === chatId
+            ? {
+                ...chat,
+                isPinned: !chat.isPinned,
+              }
+            : chat
+        ),
+      };
+    });
   };
 
   // Rename chat
   const renameChat = (chatId, newTitle) => {
     const title = newTitle.trim();
 
-    if (!title) return;
+    if (!title || !userId) return;
 
-    setConversations((previous) =>
-      previous.map((chat) =>
-        chat.id === chatId
-          ? { ...chat, title }
-          : chat
-      )
-    );
+    setChatData((previous) => {
+      if (previous.ownerId !== userId) return previous;
+
+      return {
+        ...previous,
+        conversations: previous.conversations.map((chat) =>
+          chat.id === chatId
+            ? {
+                ...chat,
+                title,
+                updatedAt: new Date().toISOString(),
+              }
+            : chat
+        ),
+      };
+    });
   };
 
   // Delete chat
   const deleteChat = (chatId) => {
-    setConversations((previous) =>
-      previous.filter((chat) => chat.id !== chatId)
-    );
+    if (!userId) return;
+
+    setChatData((previous) => {
+      if (previous.ownerId !== userId) return previous;
+
+      return {
+        ...previous,
+        conversations: previous.conversations.filter(
+          (chat) => chat.id !== chatId
+        ),
+      };
+    });
 
     if (activeChatId === chatId) {
       setActiveChatId(null);

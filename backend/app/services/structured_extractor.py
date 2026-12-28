@@ -2,7 +2,74 @@
 import re
 
 
+def _extract_highest_test_score(query: str, context: str):
+    if not (
+        re.search(r"\bhighest\b", query, re.IGNORECASE)
+        and re.search(r"\btests?\b", query, re.IGNORECASE)
+        and re.search(r"\bscore\b", query, re.IGNORECASE)
+    ):
+        return None
+
+    document_blocks = re.split(
+        r"(?=Document\s+\d+\s*:)",
+        context,
+        flags=re.IGNORECASE
+    )
+    stop_words = {
+        "what", "was", "is", "are", "the", "a", "an", "of", "in", "for",
+        "his", "her", "their", "its", "who", "which", "highest", "top",
+        "maximum", "max", "test", "tests", "score", "scores", "runs", "run",
+        "player", "cricketer", "career", "record", "records", "give", "tell",
+        "me", "please", "show", "find", "all", "time", "detailed",
+        "statistics", "statistic"
+    }
+    normalized_query = re.sub(r"[^a-z]+", " ", query.lower())
+    subject_tokens = {
+        token
+        for token in re.findall(r"\b[a-z]{2,}\b", normalized_query)
+        if token not in stop_words
+    }
+    scores = set()
+
+    for block in document_blocks:
+        normalized_block = re.sub(r"[^a-z]+", " ", block.lower())
+        block_tokens = set(
+            re.findall(r"\b[a-z]{2,}\b", normalized_block)
+        )
+
+        if subject_tokens and not subject_tokens.issubset(block_tokens):
+            continue
+
+        header = re.search(
+            r"\bFormat(?:\s+\S+){0,6}?\s+Highest\b",
+            block,
+            re.IGNORECASE
+        )
+
+        if not header:
+            continue
+
+        test_row = re.search(
+            r"\bTests?\s+\d+\s+\d+\s+[\d,]+\s+([\d,]+)\b",
+            block[header.end():],
+            re.IGNORECASE
+        )
+
+        if test_row:
+            scores.add(test_row.group(1).replace(",", ""))
+
+    if len(scores) == 1:
+        return f"{next(iter(scores))} runs"
+
+    return None
+
+
 def extract_structured_answer(query: str, context: str):
+
+    highest_test_score = _extract_highest_test_score(query, context)
+
+    if highest_test_score is not None:
+        return highest_test_score
 
     query = query.lower()
 

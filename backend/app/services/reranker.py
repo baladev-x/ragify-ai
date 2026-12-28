@@ -14,7 +14,7 @@ reranker = CrossEncoder(
 )
 
 
-def rerank_documents(query: str, documents: list, top_n: int = 3):
+def rerank_documents(query: str, documents: list, top_n: int = 6):
 
     if not documents:
         return []

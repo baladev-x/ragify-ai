@@ -1,57 +1,72 @@
 # RAGify AI – Intelligent Multi-Document RAG Assistant
 
-An AI-powered document question-answering application built using Retrieval-Augmented Generation (RAG), hybrid search, CrossEncoder reranking, Gemini, FastAPI and React.
+An AI-powered multi-document question-answering application built using **Retrieval-Augmented Generation (RAG)**, Hybrid Search, CrossEncoder Reranking, Google Gemini, FastAPI and React.
 
-Upload PDF documents and ask questions using natural language. RAGify AI retrieves relevant document context and generates grounded answers with an LLM.
+RAGify AI enables users to upload PDF documents and ask questions in natural language. It retrieves relevant document context and generates context-aware, grounded responses using an LLM.
 
 ## Key Features
 
-- **PDF Processing:** Upload and process PDF documents.
-- **RAG Pipeline:** Retrieve relevant document chunks and generate contextual answers.
+- **PDF Processing:** Upload, extract and process PDF documents.
+- **Retrieval-Augmented Generation:** Generate context-aware answers using retrieved document content.
 - **Hybrid Retrieval:** Combine BM25 keyword search and vector similarity search.
-- **CrossEncoder Reranking:** Improve retrieval relevance by reranking candidate chunks.
+- **CrossEncoder Reranking:** Improve retrieval relevance by reranking candidate document chunks.
 - **LLM Integration:** Generate responses using Google Gemini.
-- **Multi-User Authentication:** Registration, login and JWT-based authentication.
-- **Document Management:** Upload, list and delete user-owned documents.
-- **Chat Interface:** Chat history, new conversations and document-based Q&A.
+- **Semantic Embeddings:** Generate document and query embeddings using Google Gemini Embedding API.
+- **Multi-User Authentication:** Secure registration and login with JWT-based authentication.
+- **Document Management:** Upload, view and delete user-owned documents.
+- **Chat Interface:** Manage conversations with chat history and document-based Q&A.
 - **RAG Evaluation:** Evaluate retrieval and answer quality using RAGAS.
-- **Dashboard:** Monitor documents and evaluation information.
+- **Dashboard:** Monitor document statistics and evaluation information.
+- **Responsive UI:** Access the application through desktop and mobile browsers.
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
     A[React Frontend] --> B[FastAPI Backend]
+
     B --> C[JWT Authentication]
     B --> D[Document Processing]
-    D --> E[PDF Extraction]
+
+    D --> E[PDF Text Extraction]
     E --> F[Text Chunking]
-    F --> G[Embedding Generation]
+    F --> G[Gemini Embeddings]
     G --> H[ChromaDB]
 
     I[User Query] --> B
     B --> J[Query Processing]
     J --> K[Hybrid Retrieval]
-    K --> L[BM25 + Vector Search]
-    L --> M[Result Fusion]
-    M --> N[CrossEncoder Reranking]
-    N --> O[Context Building]
-    O --> P[Gemini LLM]
-    P --> Q[Final Answer]
 
-    R[MongoDB Atlas] --> B
-    S[RAGAS Evaluation] --> T[Evaluation Reports]
+    K --> L[BM25 Search]
+    K --> M[Vector Search]
+
+    L --> N[Result Fusion]
+    M --> N
+
+    N --> O[CrossEncoder Reranking]
+    O --> P[Context Building]
+    P --> Q[Gemini LLM]
+    Q --> R[Grounded Answer]
+
+    B <--> S[MongoDB Atlas]
+
+    H --> K
+
+    P --> T[RAGAS Evaluation]
+    T --> U[Evaluation Reports]
 ```
 
 ## RAG Pipeline
 
-1. Query Processing
-2. Query Embedding
-3. Hybrid Retrieval (BM25 + Vector Search)
-4. Result Fusion
-5. CrossEncoder Reranking
-6. Context Building
-7. Gemini Response Generation
+The application follows a multi-stage RAG workflow:
+
+1. **Query Processing:** Process and prepare the user's natural language query.
+2. **Query Embedding:** Convert the query into a semantic vector representation.
+3. **Hybrid Retrieval:** Retrieve relevant chunks using BM25 keyword search and vector similarity search.
+4. **Result Fusion:** Combine results from both retrieval methods.
+5. **CrossEncoder Reranking:** Rerank retrieved chunks based on query-document relevance.
+6. **Context Building:** Select and prepare the most relevant context for generation.
+7. **Gemini Response Generation:** Generate a grounded response using the retrieved context.
 
 ## Technology Stack
 
@@ -60,7 +75,7 @@ flowchart TD
 | Frontend | React, Vite, Tailwind CSS |
 | Backend | Python, FastAPI |
 | LLM | Google Gemini |
-| Embeddings |Google Gemini (models/gemini-embedding-001) |
+| Embeddings | Google Gemini (`gemini-embedding-001`) |
 | Vector Database | ChromaDB |
 | Retrieval | BM25, Vector Search |
 | Reranking | CrossEncoder |
@@ -71,18 +86,21 @@ flowchart TD
 
 ## RAG Evaluation
 
-Latest recorded evaluation results:
+The application uses RAGAS to evaluate retrieval quality and generated answer performance.
 
-| Metric | Score |
+**Latest recorded evaluation results:**
+
+| Evaluation Metric | Score |
 |---|---:|
 | Context Precision | 0.9444 |
 | Context Recall | 1.0000 |
 | Faithfulness | 0.7194 |
 | Answer Relevancy | 0.7921 |
 
-Evaluation dataset: 12 questions.
+- Evaluation dataset: 12 questions.
+- Evaluation framework: RAGAS.
 
-These are recorded evaluation results, not guaranteed performance on every document or query.
+These results represent one recorded evaluation run. Actual performance may vary depending on the documents and questions.
 
 ## Project Structure
 
@@ -95,10 +113,14 @@ RAGIFY_AI/
 │   │   ├── services/
 │   │   ├── core/
 │   │   ├── database/
+│   │   ├── rag/
 │   │   ├── uploads/
 │   │   └── main.py
+│   │
 │   ├── evaluation_reports/
-│   └── evaluate_ragas.py
+│   ├── evaluate_ragas.py
+│   ├── requirements.txt
+│   └── .env
 │
 ├── frontend/
 │   ├── src/
@@ -106,9 +128,11 @@ RAGIFY_AI/
 │   │   ├── pages/
 │   │   ├── context/
 │   │   └── services/
-│   └── package.json
+│   ├── package.json
+│   └── vite.config.js
 │
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## Installation and Setup
@@ -119,54 +143,59 @@ RAGIFY_AI/
 - Node.js and npm
 - MongoDB Atlas account
 - Google Gemini API key
-- Ollama (for local embedding generation)
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd RAGIFY_AI
 ```
 
-### 2. Backend setup
+### 2. Backend Setup
+
+Create and activate a virtual environment:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
 
+Install dependencies:
+
+```bash
 pip install -r backend/requirements.txt
 ```
 
-Configure environment variables in the backend `.env` file:
+### 3. Environment Configuration
+
+Create a `.env` file inside the backend directory.
 
 ```env
 MONGODB_URI=your_mongodb_connection_string
 GEMINI_API_KEY=your_gemini_api_key
-JWT_SECRET_KEY=your_secret_key
+JWT_SECRET_KEY=your_secure_secret_key
 ```
 
-### 3. Start Ollama
+Replace the placeholder values with your actual credentials.
 
-Install Ollama and pull the embedding model:
+**Important:** Never commit your `.env` file or expose API keys and secret credentials in your repository.
 
-```bash
-ollama pull nomic-embed-text
-```
-
-Ensure the Ollama service is running.
-
-### 4. Start backend
+### 4. Start the Backend
 
 ```powershell
 cd backend
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-API documentation:
+Backend API:
+
+`http://127.0.0.1:8001`
+
+Interactive API documentation:
 
 `http://127.0.0.1:8001/docs`
 
-### 5. Frontend setup
+### 5. Frontend Setup
 
 Open another terminal:
 
@@ -180,69 +209,79 @@ Frontend:
 
 `http://localhost:5173`
 
-### 6. Production build
+### 6. Production Build
+
+To generate an optimized frontend production build:
 
 ```bash
 npm run build
 ```
 
+The generated production files will be available in the `dist/` directory.
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/upload` | Upload PDF |
-| GET | `/documents` | List authenticated user's documents |
-| DELETE | `/documents/{document_id}` | Delete owned document |
+| POST | `/upload` | Upload and process PDF documents |
+| GET | `/documents` | Retrieve authenticated user's documents |
+| DELETE | `/documents/{document_id}` | Delete an owned document |
 | POST | `/chat` | Ask document-based questions |
-| GET | `/evaluation/summary` | Evaluation summary |
-| GET | `/evaluation/history` | Evaluation history |
-| GET | `/evaluation/questions` | Evaluation questions |
+| GET | `/evaluation/summary` | Retrieve evaluation summary |
+| GET | `/evaluation/history` | Retrieve evaluation history |
+| GET | `/evaluation/questions` | Retrieve evaluation questions |
 
-Authentication routes are also available through the backend API.
+Authentication endpoints are also implemented for user registration and login.
+
+Refer to the FastAPI Swagger documentation (`/docs`) for complete endpoint details.
 
 ## Security and Testing
 
-Verified during project testing:
+The following functionality was verified during application testing:
 
-- Registration and login
-- JWT authentication
-- Protected frontend routes
-- Missing and invalid token rejection
-- User-specific document listing
-- Cross-user document access protection
-- Cross-user document deletion protection
-- User-specific chat history
-- PDF upload and processing
-- RAG answer generation
-- Missing-information fallback
-- Frontend production build
-- End-to-end application workflow
+- User registration and login.
+- JWT-based authentication.
+- Protected frontend routes.
+- Missing and invalid token rejection.
+- User-specific document listing.
+- Cross-user document access protection.
+- Cross-user document deletion protection.
+- User-specific chat history.
+- PDF upload and processing.
+- Document-based RAG answer generation.
+- Missing-information fallback.
+- Frontend production build.
+- End-to-end application workflow.
 
 ## Screenshots
 
-Add your actual project screenshots here:
+Add actual application screenshots to the `screenshots/` directory.
 
 | Dashboard | Chat Interface |
 |---|---|
-| `screenshots/dashboard.png` | `screenshots/chat.png` |
+| ![Dashboard](screenshots/dashboard.png) | ![Chat Interface](screenshots/chat.png) |
 
 | Documents | Evaluation |
 |---|---|
-| `screenshots/documents.png` | `screenshots/evaluation.png` |
+| ![Documents](screenshots/documents.png) | ![Evaluation](screenshots/evaluation.png) |
 
 ## Future Improvements
 
-- Cloud deployment
-- Retrieval and response latency optimization
-- Improved RAGAS faithfulness and answer relevancy
-- Advanced document formats
-- Streaming LLM responses
-- More comprehensive automated tests
+- Optimize retrieval and response generation latency.
+- Improve RAGAS faithfulness and answer relevancy scores.
+- Support additional document formats.
+- Implement streaming LLM responses.
+- Expand automated testing and evaluation datasets.
+- Introduce advanced retrieval strategies and query optimization.
 
 ## Author
 
 **Bala**
 
-B.Tech Information Technology
+B.Tech – Information Technology
 
-Interests: Artificial Intelligence, Machine Learning, LLMs and AI Engineering.
+Interested in Artificial Intelligence, Machine Learning, Large Language Models, Retrieval-Augmented Generation and AI Engineering.
+
+---
+
+**Built with Python, FastAPI, React, Google Gemini and ChromaDB.**

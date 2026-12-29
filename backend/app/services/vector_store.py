@@ -2,8 +2,9 @@
 from langchain_chroma import Chroma
 
 from app.services.embedding import embeddings
+from app.core.storage import CHROMA_DIR
 
-VECTOR_STORE_DIR = "app/chroma_db"
+VECTOR_STORE_DIR = str(CHROMA_DIR)
 COLLECTION_NAME = "ragify_documents"
 
 vector_store = Chroma(

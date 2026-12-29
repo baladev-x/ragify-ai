@@ -20,6 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 # Authentication
 from app.core.dependencies import get_current_user
+from app.core.storage import UPLOAD_DIR
 
 # Database
 from app.database.mongodb import db
@@ -54,7 +55,6 @@ documents_collection = db["documents"]
 # UPLOAD DIRECTORY
 # --------------------------------------------------
 
-UPLOAD_DIR = Path("app/uploads")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 

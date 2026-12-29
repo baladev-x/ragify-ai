@@ -60,7 +60,7 @@ flowchart TD
 | Frontend | React, Vite, Tailwind CSS |
 | Backend | Python, FastAPI |
 | LLM | Google Gemini |
-| Embeddings | Nomic Embed Text |
+| Embeddings |Google Gemini (models/gemini-embedding-001) |
 | Vector Database | ChromaDB |
 | Retrieval | BM25, Vector Search |
 | Reranking | CrossEncoder |

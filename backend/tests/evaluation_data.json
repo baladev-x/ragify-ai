@@ -1,0 +1,74 @@
+[
+    {
+        "question": "What are the programming languages?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "Java, JavaScript, and Python."
+    },
+    {
+        "question": "Which frontend technologies are used?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "HTML, CSS, JavaScript, React.js, and Vite."
+    },
+    {
+        "question": "Which databases are mentioned?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "MongoDB and MySQL."
+    },
+    {
+        "question": "Which backend technologies are used?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "Node.js, Express.js, and FastAPI."
+    },
+    {
+        "question": "Which backend frameworks are mentioned?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "Express.js and FastAPI."
+    },
+    {
+        "question": "What authentication mechanism is implemented?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "JWT-based authentication."
+    },
+    {
+        "question": "What authorization mechanism is implemented?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "Role-based authorization."
+    },
+    {
+        "question": "What type of APIs were developed?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "REST APIs."
+    },
+    {
+        "question": "What features are available in the job application system?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "Job application tracking and interview scheduling."
+    },
+    {
+        "question": "Which technologies are used in the Resume Analyzer project?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "Python, FastAPI, and Llama 3.2 3B."
+    },
+    {
+        "question": "What technical skills are mentioned?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "Python programming, full-stack web development, and machine learning fundamentals."
+    },
+    {
+        "question": "What are the soft skills?",
+        "answer": "The information is not available in the document.",
+        "contexts": [],
+        "ground_truth": "Problem solving, teamwork, communication, and quick learning."
+    }
+]

@@ -12,3 +12,4 @@ pymongo
 pwdlib[argon2]
 PyJWT
 email-validator
+langchain-chroma

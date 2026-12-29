@@ -4,7 +4,7 @@ import axios from "axios";
 const TOKEN_KEY = "ragify_access_token";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8001",
+  baseURL: import.meta.env.VITE_API_BASE_URL || "https://ragify-ai-backend-cwb7.onrender.com",
   timeout: 120000,
 });
 

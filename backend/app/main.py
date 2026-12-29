@@ -1,4 +1,3 @@
-
 import hashlib
 import logging
 import shutil
@@ -111,7 +110,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -415,153 +415,3 @@ def get_documents(
         )
     )
 
-    result = []
-
-    for document in documents:
-
-        result.append({
-
-            "document_id": document["_id"],
-
-            "filename": document.get(
-                "filename",
-                "Unknown"
-            ),
-
-            "file_size": document.get(
-                "file_size",
-                0
-            ),
-
-            "chunk_count": document.get(
-                "chunk_count",
-                0
-            ),
-
-            "status": document.get(
-                "status",
-                "processing"
-            ),
-
-            "uploaded_at": (
-                document["created_at"].isoformat()
-                if document.get("created_at")
-                else None
-            )
-        })
-
-    return {
-
-        "total_documents": len(result),
-
-        "documents": result
-    }
-
-
-# --------------------------------------------------
-# DELETE AUTHENTICATED USER DOCUMENT
-# --------------------------------------------------
-
-@app.delete("/documents/{document_id}")
-def delete_document(
-    document_id: str,
-    current_user: dict = Depends(get_current_user)
-):
-
-    user_id = current_user["_id"]
-
-    # Verify document ownership
-    document = documents_collection.find_one({
-
-        "_id": document_id,
-
-        "user_id": user_id
-
-    })
-
-    if not document:
-
-        raise HTTPException(
-            status_code=404,
-            detail="Document not found"
-        )
-
-    try:
-
-        # --------------------------------------------------
-        # 1. DELETE DOCUMENT VECTORS
-        # --------------------------------------------------
-
-        vector_store.delete(
-            where={
-                "$and": [
-                    {
-                        "user_id": user_id
-                    },
-                    {
-                        "document_id": document_id
-                    }
-                ]
-            }
-        )
-
-        # --------------------------------------------------
-        # 2. DELETE STORED PDF
-        # --------------------------------------------------
-
-        storage_filename = document.get(
-            "storage_filename"
-        )
-
-        if storage_filename:
-
-            file_path = (
-                UPLOAD_DIR / storage_filename
-            ).resolve()
-
-            if file_path.parent == UPLOAD_DIR.resolve():
-
-                if file_path.exists():
-
-                    file_path.unlink()
-
-        # --------------------------------------------------
-        # 3. DELETE MONGODB METADATA
-        # --------------------------------------------------
-
-        documents_collection.delete_one({
-
-            "_id": document_id,
-
-            "user_id": user_id
-
-        })
-
-        # --------------------------------------------------
-        # 4. REFRESH BM25 INDEX
-        # --------------------------------------------------
-
-        rebuild_bm25_index()
-
-        logger.info(
-            "Document deleted successfully document_id=%s",
-            document_id
-        )
-
-        return {
-
-            "message": "Document deleted successfully",
-
-            "document_id": document_id
-        }
-
-    except Exception:
-
-        logger.exception(
-            "Document deletion failed"
-        )
-
-        raise HTTPException(
-            status_code=500,
-            detail="Failed to delete document"
-        )

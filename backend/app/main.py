@@ -1,3 +1,4 @@
+
 import hashlib
 import logging
 import shutil
@@ -397,22 +398,68 @@ def get_documents(
 
     user_id = current_user["_id"]
 
-    documents = list(
-        documents_collection.find(
-            {
-                "user_id": user_id
-            },
-            {
-                "_id": 1,
-                "filename": 1,
-                "file_size": 1,
-                "chunk_count": 1,
-                "status": 1,
-                "created_at": 1
-            }
-        ).sort(
-            "created_at",
-            -1
-        )
-    )
+    try:
 
+        documents = list(
+            documents_collection.find(
+                {
+                    "user_id": user_id
+                },
+                {
+                    "_id": 1,
+                    "filename": 1,
+                    "file_size": 1,
+                    "chunk_count": 1,
+                    "status": 1,
+                    "created_at": 1
+                }
+            ).sort(
+                "created_at",
+                -1
+            )
+        )
+
+        # Convert MongoDB documents into JSON-friendly dictionaries
+        formatted_documents = []
+
+        for document in documents:
+
+            formatted_documents.append({
+
+                "document_id": str(document["_id"]),
+
+                "filename": document.get("filename"),
+
+                "file_size": document.get("file_size", 0),
+
+                "chunk_count": document.get("chunk_count", 0),
+
+                "status": document.get("status", "processing"),
+
+                "created_at": document.get("created_at")
+            })
+
+        logger.info(
+            "Documents fetched successfully user_id=%s count=%d",
+            user_id,
+            len(formatted_documents)
+        )
+
+        return {
+
+            "total_documents": len(formatted_documents),
+
+            "documents": formatted_documents
+        }
+
+    except Exception:
+
+        logger.exception(
+            "Failed to fetch documents user_id=%s",
+            user_id
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to fetch documents"
+        )
